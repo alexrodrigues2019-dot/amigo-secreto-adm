@@ -105,7 +105,7 @@ function mostrarResultado(p,travado){
   for(var i=0;i<sorteados.length;i++){if(sorteados[i].telefone===p.telefone){idx=i;break;}}
   var amigo=sorteados[(idx+1)%sorteados.length];
   var barra=String.fromCharCode(47);
-  var msg="Olá *"+p.nome+"*! 🎁\n\nO sorteio do Amigo Secreto (Administrativo) foi realizado!\nVocê tirou:  *"+amigo.nome.toUpperCase()+"* \n\n *Critérios:* "+INFO+"\n_Salve esta mensagem e guarde segredo!_ ";
+  var msg="Olá "+p.nome+"!\n\nO sorteio do Amigo Secreto (Administrativo) foi realizado!\nVocê tirou: "+amigo.nome.toUpperCase()+"\n\nCritérios: "+INFO+"\nSalve esta mensagem e guarde segredo!";
   linkDestinoWhats="https:"+barra+barra+"wa.me"+barra+"55"+p.telefone+"?text="+encodeURIComponent(msg);
   document.getElementById('areaAcesso').innerHTML=
     '<div class="msg-sucesso">✅ Olá, <b>'+p.nome+'</b>! Número validado.<br>O nome sorteado está oculto nesta tela por sigilo.</div>'+
