@@ -219,9 +219,6 @@
     </div>
 </div>
 <script>
-    // =========================================================================
-    // 1. LISTA OFICIAL DE PARTICIPANTES (20 PESSOAS - NÚMERO PAR FECHADO)
-    // =========================================================================
     var PARTICIPANTES = [
         { nome: "Alex Rodrigues", telefone: "18991171635" },
         { nome: "Daniela Steluti", telefone: "18997142130" },
@@ -247,7 +244,6 @@
 
     var SEMENTE_SORTEIO = "OFICIAL_ADM_SALSARETTI_20_2026";
     var INFO_EVENTO = "Valor: R$ 50 a R$ 80 | Revelação: 25/12";
-    // =========================================================================
 
     function salvarTrava(chave, valor) {
         try {
@@ -307,8 +303,7 @@
                        "📌 *Critérios:* " + INFO_EVENTO + "\n" +
                        "_Salve esta mensagem e guarde segredo!_ 🤫";
 
-        var dominioWhats = "https://" + "wa.me/55";
-        var linkWhats = dominioWhats + participante.telefone + "?text=" + encodeURIComponent(mensagem);
+        var linkWhats = "https://wa.me" + participante.telefone + "?text=" + encodeURIComponent(mensagem);
 
         var areaAcesso = document.getElementById('areaAcesso');
         areaAcesso.innerHTML = 
