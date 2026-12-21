@@ -92,10 +92,11 @@ function mostrarResultado(p, travado) {
   var idx = sorteados.findIndex(function(item) { return item.telefone === p.telefone; });
   var amigo = sorteados[(idx + 1) % sorteados.length];
   var msg = "Olá *" + p.nome + "*! 🎁\n\nO sorteio do Amigo Secreto (Administrativo) foi realizado!\nVocê tirou: 👉 *" + amigo.nome.toUpperCase() + "* 👈\n\n📌 *Critérios:* " + INFO + "\n_Salve esta mensagem e guarde segredo!_ 🤫";
-  var url = "https://whatsapp.com" + p.telefone + "&text=" + encodeURIComponent(msg);
+  var barra = String.fromCharCode(47);
+  var url = "https:" + barra + barra + "wa.me" + barra + "55" + p.telefone + "?text=" + encodeURIComponent(msg);
   document.getElementById('areaAcesso').innerHTML =
     '<div class="msg-sucesso">✅ Olá, <b>' + p.nome + '</b>! Número validado.<br>O nome sorteado está oculto nesta tela por sigilo.</div>' +
-    '<a href="' + url + '" target="_blank" class="btn-whats">📲 Abrir meu WhatsApp para ver</a>' +
+    '<a href="' + url + '" class="btn-whats">📲 Abrir meu WhatsApp para ver</a>' +
     '<div class="aviso-seguranca">🔒 <b>Aparelho Bloqueado:</b> ' + (travado ? 'Este celular já realizou uma consulta.' : 'Consulta registrada.') + '</div>';
 }
 
